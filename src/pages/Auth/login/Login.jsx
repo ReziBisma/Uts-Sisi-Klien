@@ -1,52 +1,85 @@
-import Input from "@/Pages/Auth/Components/Input";
-import Label from "@/Pages/Auth/Components/Label";
-import Button from "@/Pages/Auth/Components/Button";
-import Link from "@/Pages/Auth/Components/Link";
-import Card from "@/Pages/Auth/Components/Card";
-import Heading from "@/Pages/Auth/Components/Heading";
-import Form from "@/Pages/Auth/Components/Form";
-
-import { dummyUser } from "@/Data/Dummy";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import toast, { Toaster } from "react-hot-toast";
+import { dummyUser } from "@/utils/Data/dummyData";
 
 const Login = () => {
+  const navigate = useNavigate();
+  const [form, setForm] = useState({ email: "", password: "" });
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    const email = e.target.email.value;
-    const password = e.target.password.value;
 
-    if (email === dummyUser.email && password === dummyUser.password) {
+    if (
+      form.email === dummyUser.email &&
+      form.password === dummyUser.password
+    ) {
       localStorage.setItem("user", JSON.stringify(dummyUser));
-      window.location.href = "/admin";
+      toast.success(`Selamat datang, ${dummyUser.name}!`);
+      setTimeout(() => navigate("/admin/transfer"), 1000);
     } else {
-      alert("Email atau password salah!");
+      toast.error("Email atau password salah!");
     }
   };
 
   return (
-      <Card className="max-w-md">
-        <Heading as="h2">Login</Heading>
-        <Form onSubmit={handleSubmit}>
+    <div className="min-h-screen bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center px-4">
+      <Toaster position="top-right" />
+      <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-8">
+        {/* Logo / Title */}
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold text-blue-700">Transaksiku</h1>
+          <p className="text-gray-500 text-sm mt-1">Masuk ke akun Anda</p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <Label htmlFor="email">Email</Label>
-            <Input type="email" name="email" placeholder="Masukkan email" required />
-          </div>
-          <div>
-            <Label htmlFor="password">Password</Label>
-            <Input type="password" name="password" placeholder="Masukkan password" required />
-          </div>
-          <div className="flex justify-between items-center">
-            <label className="flex items-center">
-              <input type="checkbox" className="mr-2" />
-              <span className="text-sm text-gray-600">Ingat saya</span>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Email
             </label>
-            <Link href="#" className="text-sm">Lupa password?</Link>
+            <input
+              type="email"
+              name="email"
+              value={form.email}
+              onChange={handleChange}
+              placeholder="Masukkan email"
+              required
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
           </div>
-          <Button type="submit" className="w-full">Login</Button>
-        </Form>
-        <p className="text-sm text-center text-gray-600 mt-4">
-          Belum punya akun? <Link href="#">Daftar</Link>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Password
+            </label>
+            <input
+              type="password"
+              name="password"
+              value={form.password}
+              onChange={handleChange}
+              placeholder="Masukkan password"
+              required
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition duration-200"
+          >
+            Masuk
+          </button>
+        </form>
+
+        <p className="text-xs text-center text-gray-400 mt-6">
+          © 2025 Transaksiku. All rights reserved.
         </p>
-      </Card>
+      </div>
+    </div>
   );
 };
 

@@ -1,46 +1,45 @@
 import Swal from "sweetalert2";
 
-export const confirmLogout = (onConfirm) => {
+export const swalLogout = (onConfirm) => {
   Swal.fire({
-    title: "Yakin ingin logout?",
+    title: "Konfirmasi Logout",
+    text: "Apakah Anda yakin ingin keluar?",
     icon: "warning",
     showCancelButton: true,
-    confirmButtonText: "Ya, logout",
+    confirmButtonColor: "#d33",
+    cancelButtonColor: "#3085d6",
+    confirmButtonText: "Ya, Logout",
     cancelButtonText: "Batal",
   }).then((result) => {
     if (result.isConfirmed) {
       onConfirm();
-      Swal.fire("Logout berhasil", "", "success");
     }
   });
 };
 
-export const confirmDelete = (onConfirm) => {
+export const swalHapusTransaksi = (onConfirm) => {
   Swal.fire({
-    title: "Yakin ingin menghapus data ini?",
+    title: "Hapus Semua Transaksi?",
+    text: "Riwayat transaksi akan dihapus permanen!",
     icon: "warning",
     showCancelButton: true,
-    confirmButtonText: "Ya, hapus",
+    confirmButtonColor: "#d33",
+    cancelButtonColor: "#3085d6",
+    confirmButtonText: "Ya, Hapus",
     cancelButtonText: "Batal",
   }).then((result) => {
     if (result.isConfirmed) {
       onConfirm();
-      Swal.fire("Dihapus!", "Data berhasil dihapus.", "success");
     }
   });
 };
 
-export const confirmUpdate = (onConfirm) => {
+export const swalTransferBerhasil = (tujuan, nominal) => {
   Swal.fire({
-    title: "Yakin ingin memperbarui data ini?",
-    icon: "question",
-    showCancelButton: true,
-    confirmButtonText: "Ya, perbarui",
-    cancelButtonText: "Batal",
-  }).then((result) => {
-    if (result.isConfirmed) {
-      onConfirm();
-      Swal.fire("Diperbarui!", "Data berhasil diperbarui.", "success");
-    }
+    title: "Transfer Berhasil! 🎉",
+    html: `Transfer ke <b>${tujuan}</b> sebesar <b>Rp ${nominal.toLocaleString("id-ID")}</b> berhasil.`,
+    icon: "success",
+    confirmButtonColor: "#3085d6",
+    confirmButtonText: "OK",
   });
 };
